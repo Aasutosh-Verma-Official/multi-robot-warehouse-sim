@@ -1,0 +1,178 @@
+{
+  "config": {
+    "warehouse_grid": "15x11",
+    "cell_size_m": 1.0,
+    "num_racks": 12,
+    "num_robots": 8,
+    "num_waves": 3,
+    "orders_total": 24,
+    "physics_hz": 240,
+    "seed": 42
+  },
+  "task_allocation": {
+    "greedy": {
+      "total_approach_distance_m": 115,
+      "total_delivery_distance_m": 376,
+      "total_fleet_distance_m": 491,
+      "mean_wave_workload_std_m": 3.395,
+      "cumulative_workload_std_m": 3.569,
+      "per_robot_planned_distance_m": {
+        "0": 60.0,
+        "1": 66.0,
+        "2": 58.0,
+        "3": 65.0,
+        "4": 56.0,
+        "5": 64.0,
+        "6": 64.0,
+        "7": 58.0
+      },
+      "waves": [
+        {
+          "wave_id": 0,
+          "approach_distance_m": 35,
+          "total_distance_m": 158,
+          "max_robot_distance_m": 25,
+          "workload_std_m": 3.307
+        },
+        {
+          "wave_id": 1,
+          "approach_distance_m": 32,
+          "total_distance_m": 162,
+          "max_robot_distance_m": 27,
+          "workload_std_m": 3.072
+        },
+        {
+          "wave_id": 2,
+          "approach_distance_m": 48,
+          "total_distance_m": 171,
+          "max_robot_distance_m": 29,
+          "workload_std_m": 3.806
+        }
+      ]
+    },
+    "hungarian": {
+      "total_approach_distance_m": 95,
+      "total_delivery_distance_m": 376,
+      "total_fleet_distance_m": 471,
+      "mean_wave_workload_std_m": 2.163,
+      "cumulative_workload_std_m": 3.1,
+      "per_robot_planned_distance_m": {
+        "0": 60.0,
+        "1": 60.0,
+        "2": 60.0,
+        "3": 65.0,
+        "4": 56.0,
+        "5": 57.0,
+        "6": 59.0,
+        "7": 54.0
+      },
+      "waves": [
+        {
+          "wave_id": 0,
+          "approach_distance_m": 35,
+          "total_distance_m": 158,
+          "max_robot_distance_m": 26,
+          "workload_std_m": 3.491
+        },
+        {
+          "wave_id": 1,
+          "approach_distance_m": 28,
+          "total_distance_m": 158,
+          "max_robot_distance_m": 22,
+          "workload_std_m": 1.199
+        },
+        {
+          "wave_id": 2,
+          "approach_distance_m": 32,
+          "total_distance_m": 155,
+          "max_robot_distance_m": 22,
+          "workload_std_m": 1.798
+        }
+      ]
+    },
+    "savings": {
+      "approach_distance_saved_m": 20,
+      "approach_distance_saved_pct": 17.39,
+      "total_distance_saved_m": 20,
+      "total_distance_saved_pct": 4.07,
+      "workload_std_reduction_pct": 36.29
+    }
+  },
+  "fleet_coordination": {
+    "naive_astar": {
+      "label": "Naive Independent A* + Greedy",
+      "orders_total": 24,
+      "orders_completed": 15,
+      "completion_rate_pct": 62.5,
+      "makespan_s": 62.59,
+      "throughput_orders_per_min": 14.38,
+      "total_fleet_distance_m": 398.16,
+      "per_robot_distance_m": {
+        "0": 52.463,
+        "1": 55.371,
+        "2": 43.264,
+        "3": 54.8,
+        "4": 55.365,
+        "5": 53.384,
+        "6": 39.103,
+        "7": 44.404
+      },
+      "robot_robot_collisions": 37,
+      "deadlock_events": 9,
+      "min_clearance_cm": 0.0,
+      "planner_solve_time_ms": 3.11,
+      "high_level_nodes": 3,
+      "planned_conflicts": 21
+    },
+    "prioritized_st_astar": {
+      "label": "Prioritized Space-Time A* + Hungarian",
+      "orders_total": 24,
+      "orders_completed": 24,
+      "completion_rate_pct": 100.0,
+      "makespan_s": 58.02,
+      "throughput_orders_per_min": 24.82,
+      "total_fleet_distance_m": 474.01,
+      "per_robot_distance_m": {
+        "0": 59.514,
+        "1": 59.497,
+        "2": 59.461,
+        "3": 64.377,
+        "4": 55.581,
+        "5": 57.922,
+        "6": 60.226,
+        "7": 57.435
+      },
+      "robot_robot_collisions": 0,
+      "deadlock_events": 0,
+      "min_clearance_cm": 12.29,
+      "planner_solve_time_ms": 3.41,
+      "high_level_nodes": 24,
+      "planned_conflicts": 0
+    },
+    "cbs_hungarian": {
+      "label": "CBS + Hungarian + Safety Shield",
+      "orders_total": 24,
+      "orders_completed": 24,
+      "completion_rate_pct": 100.0,
+      "makespan_s": 58.02,
+      "throughput_orders_per_min": 24.82,
+      "total_fleet_distance_m": 468.12,
+      "per_robot_distance_m": {
+        "0": 59.404,
+        "1": 59.387,
+        "2": 59.43,
+        "3": 64.324,
+        "4": 55.76,
+        "5": 57.921,
+        "6": 58.334,
+        "7": 53.562
+      },
+      "robot_robot_collisions": 0,
+      "deadlock_events": 0,
+      "min_clearance_cm": 13.12,
+      "planner_solve_time_ms": 320.5,
+      "high_level_nodes": 483,
+      "planned_conflicts": 0
+    }
+  }
+}
